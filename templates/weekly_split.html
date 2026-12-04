@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+  <div class="sheet {{ size }} {{ orientation }}">
+    <!-- 左ページ：月〜木 -->
+    <div class="page page-left">
+      <div class="header-title">{{ title }}</div>
+      <table class="sched-table">
+        <thead>
+          <tr>
+            <th class="col-date">日付</th>
+            <th>前半スケジュール・記録</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for day in days[:4] %}
+          <tr>
+            <td class="col-date">{{ day.date_short }}({{ day.weekday }})</td>
+            <td>
+              {% for item in day.items %}
+                <div class="item-site">{{ item[1] }}</div>
+                {% if item[2] %}<div class="item-detail">{{ item[2] }}</div>{% endif %}
+              {% endfor %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 右ページ：金〜日＋週メモ -->
+    <div class="page page-right">
+      <div class="header-title">&nbsp;</div>
+      <table class="sched-table">
+        <thead>
+          <tr>
+            <th class="col-date">日付</th>
+            <th>後半スケジュール・週メモ</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for day in days[4:] %}
+          <tr>
+            <td class="col-date {% if day.is_sat %}sat{% elif day.is_sun %}sun{% endif %}">
+              {{ day.date_short }}({{ day.weekday }})
+            </td>
+            <td>
+              {% for item in day.items %}
+                <div class="item-site">{{ item[1] }}</div>
+                {% if item[2] %}<div class="item-detail">{{ item[2] }}</div>{% endif %}
+              {% endfor %}
+            </td>
+          </tr>
+          {% endfor %}
+          <tr>
+            <td class="col-date memo-label">週メモ</td>
+            <td class="item-detail">{{ week_memo }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
